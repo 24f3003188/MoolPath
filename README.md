@@ -59,6 +59,11 @@ folder as it is. Run the export again after any change to `web/`. It needs `requ
 `bench/` holds the planted-error benchmark. It uses [MILPaC](https://github.com/Law-AI/MILPaC), which is for
 non-commercial use and is not included here.
 
+## Licence
+
+The code is under the [MIT License](LICENSE). The site design, template graphics, photographs and fonts are not; see
+the credits below.
+
 ## Credits
 
 The site is based on [Protexy](https://protexy.framer.website/) by RedDevs, and the app layout on
