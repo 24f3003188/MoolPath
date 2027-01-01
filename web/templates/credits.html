@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Credits | Moolpath{% endblock %}{% block body %}on-white{% endblock %}
+{% block main %}
+<section class="inner centre white grid-light"><div class="wrap"><h1>Credits and licences</h1></div></section>
+<section class="awards dark frame credits"><div class="wrap">{% for name, role, url in c.CREDITS %}<a class="award" href="{{ url }}"{{ ' rel="noopener" target="_blank"'|safe if url[0] == 'h' }}><b class="h4">{{ name }}</b><p>{{ role }}</p><img src="/static/img/next.svg" alt=""></a>{% endfor %}</div></section>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Contact | Moolpath{% endblock %}{% block body %}on-white{% endblock %}
+{% block main %}
+<section class="inner centre white grid-light"><div class="wrap">{{ p.label("Contact") }}<h1>Tell me what the checker got wrong</h1></div></section>
+<section class="write dark frame" id="write"><div class="wrap"><img class="lines" src="/static/img/lines-top.svg" alt=""><div class="write-side"><h2>Write to the <em>builder</em></h2><div class="call"><img src="/static/photos/writing.jpg" alt=""><div><h3 class="h5">Read Hindi and law?</h3><p>I need people who read both languages to review findings.</p><a class="btn white" href="{{ c.REPO ~ "/issues/new" if mode() == "sample" else "#f-message" }}" data-topic="I can review findings"><span data-t="Offer help">Offer help</span></a></div></div></div>
+  {% if mode() == "sample" %}<div class="issue"><h3 class="h4">Open an issue on GitHub</h3><p>Say what you checked and what went wrong: a missed error, a false alarm or something broken. Issues are public, so leave out confidential case details.</p>{{ p.btn("Open an issue", (c.REPO or "") ~ "/issues/new") }}</div>
+  {% else %}<form id="contact-form" novalidate>
+    <label>Full name<input name="name" autocomplete="name" placeholder="Full name"></label><label>Email address<input name="email" type="email" autocomplete="email" placeholder="So I can reply"></label>
+    <label>Your role<input name="role" placeholder="Lawyer, translator, student"></label><label>Court or organisation<input name="court" autocomplete="organization" placeholder="Optional"></label>
+    <label class="all">Topic<select name="topic"><option>A wrong or missed finding</option><option>I can review findings</option><option>A question</option><option>Something is broken</option></select></label>
+    <label class="all">Message<textarea name="message" id="f-message" required placeholder="What did you check, and what happened?"></textarea></label>
+    <p class="all fine">Your message is saved on this server for the builder to read. Please leave out confidential case details.</p>
+    <button class="btn red"><span data-t="Send message">Send message</span></button><p class="status" role="status"></p>
+  </form>{% endif %}<img class="lines bottom" src="/static/img/lines-bottom.svg" alt=""></div></section>
+{% endblock %}

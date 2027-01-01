@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }} | Moolpath{% endblock %}
+{% block description %}{{ item.summary }}{% endblock %}
+{% block main %}
+<section class="inner centre dark tall"><div class="wrap">{{ p.label("Error details", "light") }}<h1>{{ item.title }}</h1><img class="hero-photo" src="/static/photos/{{ item.photo }}.jpg" alt=""></div></section>
+<section class="article light frame"><div class="wrap"><div class="prose"><h2>What happened</h2><p>{{ item.summary }} {{ c.SAMPLE_NOTE }}</p>
+  <ul>{% for n, why in item.reasons %}<li>Appeal paragraph {{ n }}: {{ why }}</li>{% endfor %}</ul>
+  <h3 class="h5">Side by side</h3><dl class="compare"><div><dt>In the Hindi record</dt><dd lang="hi">{{ item.hi }}</dd></div><div><dt>In the English</dt><dd>{{ item.en or "Nothing. The sentence is missing." }}</dd></div><div><dt>What it should say</dt><dd>{{ item.correct }}</dd></div></dl>
+  <h3 class="h5">Direct effect</h3><p>Appeal paragraph{{ "s" if item.direct|length > 1 }} {{ c.listed(item.direct) }} rel{{ "y" if item.direct|length > 1 else "ies" }} on the faulty words. With the line corrected, the argument there is false or weaker.</p>
+  <h3 class="h5">Knock-on effect</h3><p>{% if item.knock %}Paragraph{{ "s" if item.knock|length > 1 }} {{ c.listed(item.knock) }} never repeat{{ "s" if item.knock|length == 1 }} the mistake, but build{{ "s" if item.knock|length == 1 }} on a paragraph that does.{% else %}No other paragraph builds on this one.{% endif %}</p>
+  <h3 class="h5">What a lawyer would do</h3><p>Get the passage retranslated or corrected, then revise or drop the affected paragraphs before filing. Which of those to do is the lawyer’s decision.</p>
+  <div class="facts"><div><img src="/static/img/details.svg" alt=""><h2 class="h3">Error details</h2><p>{{ item.why }}</p><hr><dl><div><dt>Type</dt><dd>{{ item.kind }}</dd></div><div><dt>Record</dt><dd>Paragraph {{ item.paragraph }}</dd></div><div><dt>Correct reading</dt><dd>{{ item.correct }}</dd></div></dl></div>
+    <div><p class="dots black" aria-hidden="true">{% for n in range(1, c.ERRORS + 1) %}<i class="{{ 'on' if n == item.error }}"></i>{% endfor %}</p><p>Error {{ item.error }} of {{ c.ERRORS }} in the sample case. Open it in the app to accept or reject it.</p><a class="h5" href="/app">Open in app</a></div></div>
+  {{ p.btn("Go back", "/case-studies") }}</div></div></section>
+<section class="related cases light frame"><div class="wrap"><div class="head"><h2>Related errors</h2>{{ p.btn("View more", "/case-studies") }}</div>{% for x in others[:2] %}{{ p.case_row(x, True) }}{% endfor %}</div></section>
+{% endblock %}

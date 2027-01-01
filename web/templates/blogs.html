@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Blog | Moolpath{% endblock %}
+{% block main %}
+<section class="inner blog-head dark"><div class="wrap">{{ p.label("Blog", "light") }}<h1>Notes on court <em>translation</em></h1><p>What the Supreme Court has said about it, and how Moolpath was built and tested</p></div><img src="/static/photos/scales.jpg" alt=""></section>
+<section class="posts light frame"><div class="wrap">{% for x in c.POSTS %}{{ p.post_card(x) }}{% endfor %}</div></section>
+{% endblock %}

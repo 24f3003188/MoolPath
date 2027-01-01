@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}About Moolpath{% endblock %}
+{% block main %}
+<section class="inner centre dark"><div class="wrap"><h1>Checking the English against the Hindi</h1>{{ p.btn("Open app", "/app") }}</div></section>
+<section class="about3 light frame"><div class="wrap">{{ p.label("About us") }}<div><h2 class="h3">Moolpath compares a Hindi court record with its English translation, then finds the appeal paragraphs that rely on each error</h2>
+  <div class="stats"><div><b>{{ c.TYPES }}</b>Kinds of error checked</div><div><b>{{ c.ERRORS }}</b>Errors in the sample case</div><div><b>{{ c.IN_DOUBT }} of {{ c.PARAGRAPHS }}</b>Sample paragraphs in doubt</div></div></div></div></section>
+<section class="awards dark frame"><div class="wrap">{{ p.label("How it works", "light") }}<h2>What happens when you run a <em>check</em></h2>
+  {% for n, t, d in c.STEPS %}<div class="award"><b class="h4">{{ n }}</b><h3 class="h4">{{ t }}</h3><img src="/static/img/icon{{ loop.index }}.svg" alt=""><p>{{ d }}</p></div>{% endfor %}<img class="lines bottom" src="/static/img/lines-bottom.svg" alt=""></div></section>
+{{ p.faq() }}
+{% endblock %}

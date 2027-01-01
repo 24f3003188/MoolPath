@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }} | Moolpath{% endblock %}
+{% block description %}{{ item.overview }}{% endblock %}
+{% block main %}
+<section class="inner centre dark tall"><div class="wrap">{{ p.label("Check details", "light") }}<h1>{{ item.title }}</h1>
+  <div class="service-top"><img src="/static/photos/{{ item.photo }}.jpg" alt=""><div><img src="/static/img/{{ item.icon }}" alt=""><hr><ul class="ticks">{% for x in item.points %}<li>{{ p.tick() }}{{ x }}</li>{% endfor %}</ul></div></div></div></section>
+<section class="article light frame"><div class="wrap"><div class="prose narrow"><h2 class="h3">Overview</h2><p>{{ item.overview }}</p>
+  {% if item.example %}<h2 class="h3">Example</h2><dl class="compare"><div><dt>In the Hindi record</dt><dd lang="hi">{{ item.example[0] }}</dd></div><div><dt>In the English</dt><dd>{{ item.example[1] }}</dd></div><div><dt>What it should say</dt><dd>{{ item.example[2] }}</dd></div></dl><p class="fine">{{ c.SAMPLE_NOTE }}</p>{% endif %}
+  {% for t, d in item.sections %}<h3 class="h5">{{ t }}</h3><p>{{ d }}</p>{% endfor %}
+  {{ p.btn("Go back", "/services") }}</div></div></section>
+<section class="related light frame"><div class="wrap"><div class="head"><h2>Related checks</h2>{{ p.btn("View more", "/services") }}</div><div class="check-grid">{% for s in others[:2] %}{{ p.check_card(s, True) }}{% endfor %}</div></div></section>
+{% endblock %}

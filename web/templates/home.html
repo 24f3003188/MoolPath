@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Moolpath: find translation errors in Hindi court records{% endblock %}
+{% block main %}
+<section class="hero dark">
+  <div class="stage">
+    <h1>Find the translation error before the <em>appeal</em></h1>
+    <p>Moolpath compares a Hindi court record with its English translation and shows which appeal paragraphs each error affects</p>
+    <div class="row">{{ p.btn("Try sample", "/app") }}{{ p.btn("How it works", "/about", "line") }}</div>
+    <div class="art" aria-hidden="true"><img class="circuit" src="/static/img/hero-circuit.png" alt=""><img class="shield" src="/static/img/hero-shield.png" alt=""></div>
+  </div>
+</section>
+<section class="about light frame"><div class="wrap">
+  <div>{{ p.label("About Moolpath") }}<h2 class="h3">Appeal courts often read only the English, so a translation mistake can end up as a ground of appeal</h2>
+    <img class="portrait" src="/static/photos/gavel.jpg" alt=""><p class="sign"><img src="/static/img/mark-grey.svg" alt=""><b class="h6">Why the name</b>Moolpath is Hindi for original text</p></div>
+  <div class="cube" data-words="Dates|Names|Negatives|Omissions"><span class="pill"><i></i><b>Dates</b></span><svg class="cube-art" viewBox="0 0 250 288" aria-hidden="true"><path d="M125 3 247 73 125 143 3 73z"/><path d="M1 78 122 148V286L1 216z"/><path d="M249 78 128 148V286L249 216z"/></svg><p>Seven kinds of error, checked passage by passage</p></div>
+</div></section>
+<section class="checks dark frame"><div class="wrap"><img class="lines" src="/static/img/lines-top.svg" alt="">
+  <div class="checks-head">{{ p.label("What it checks", "light") }}<h2>Errors that change the <em>case</em></h2></div>
+  {% for s in c.SERVICES[:4] %}{{ p.check_card(s) }}{% endfor %}
+  <div class="checks-end"><p>There are also checks for legal force and meaning. Every finding quotes both documents.</p>{{ p.btn("More checks", "/services") }}</div>
+</div></section>
+{{ p.banner() }}
+{{ p.process() }}
+<section class="cases light frame"><div class="wrap">{{ p.label("Sample errors") }}<div class="head"><h2>Small mistakes that change an appeal</h2>{{ p.btn("View all", "/case-studies") }}</div>
+  {% for x in c.CASES[:3] %}{{ p.case_row(x) }}{% endfor %}<p class="fine">{{ c.SAMPLE_NOTE }}</p></div></section>
+<section class="bento light frame"><div class="wrap">{{ p.label("Inside the sample case") }}<h2>How far five errors spread</h2>
+  <div class="grid">
+    <article class="chart"><div><span class="pill"><i></i><b>Appeal map</b></span><p>Errors behind each appeal paragraph, including those it picks up from an earlier one</p></div>
+      <div class="bars" role="img" aria-label="Errors behind appeal paragraphs 1 to {{ c.PARAGRAPHS }}: {{ c.LOAD|join(', ') }}">{% for n in c.LOAD %}<span><b>{{ n or "" }}</b><i style="height:{{ n * 30 + 2 }}%"></i>{{ loop.index }}</span>{% endfor %}</div></article>
+    <article class="red">{{ p.corner("page") }}<img src="/static/img/shield-half.svg" alt=""><p class="h3">{{ c.IN_DOUBT }} of {{ c.PARAGRAPHS }}</p><p>appeal paragraphs in doubt after {{ c.ERRORS }} translation errors</p></article>
+    <article class="layers"><span class="pill"><i></i><b>Grounded</b></span><img src="/static/img/layers.png" alt=""><p>A finding is dropped if its words are not in your documents</p></article>
+    <article class="count"><span class="pill"><i></i><b>Coverage</b></span><div><p class="h3">{{ c.TYPES }}</p><p>kinds of error the full check looks for</p></div></article>
+    <article class="photo"><img src="/static/photos/files.jpg" alt="Stacks of case files" loading="lazy">{{ p.corner("page") }}</article>
+    <article class="quote"><span class="pill"><i></i><b>From the Court</b></span><blockquote class="h6">“Each word, every comma has an impact on the overall understanding of the matter.”</blockquote>
+      <a href="/blogs/every-word-every-comma"><img src="/static/photos/courtroom.jpg" alt=""><span><b>Supreme Court of India</b>2025 LiveLaw (SC) 1014</span></a></article>
+  </div></div></section>
+<section class="news light frame"><div class="wrap">{{ p.label("Blog") }}<div class="head"><h2>Why translation decides appeals</h2>{{ p.btn("View all", "/blogs") }}</div>
+  <div class="news-grid"><div>{% for x in c.POSTS[:3] %}<a href="/blogs/{{ x.slug }}"><p class="meta"><span>Moolpath</span><i></i><span>{{ c.DATE }}</span></p><h3 class="h5">{{ x.title }}</h3>{{ p.more() }}</a>{% endfor %}</div>
+  <figure data-pixels><img src="/static/photos/courthouse.jpg" alt="">{{ p.corner("page") }}</figure></div></div></section>
+{% endblock %}

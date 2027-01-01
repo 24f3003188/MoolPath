@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Moolpath app{% endblock %}{% block body %}app{% endblock %}
+{% block head %}<script type="module" src="/static/app.js?v={{ asset_version }}"></script>{% endblock %}
+{% block page %}
+<header class="appbar">
+  <a class="logo" href="/" aria-label="Moolpath home">{{ p.logo() }}</a>
+  <div class="case-tabs" role="tablist" aria-label="Case"><button role="tab" id="t-sample" aria-controls="result" aria-selected="true">Sample case</button><button role="tab" id="t-own" aria-controls="own" aria-selected="false">Your documents</button></div>
+  <p id="note"></p>
+  <div class="tools">{% if mode() == "sample" %}<a class="plain" href="{{ c.REPO or "/app?own=1" }}"{{ ' rel="noopener" target="_blank"'|safe if c.REPO }}>Full app on GitHub</a>{% endif %}<button id="again" class="plain" hidden>New check</button>
+    <details id="export"><summary class="plain">Export</summary><div><button id="report">Report<small>Findings and your decisions, as text</small></button><button id="board">Blackboard log<small>Irys event history, as JSON</small></button></div></details></div>
+</header>
+<main id="main">
+  <p id="problem" class="alert" role="alert" hidden></p>
+  <div id="result" class="review" data-view="record" role="tabpanel" aria-labelledby="t-sample" hidden>
+    <div class="views" role="group" aria-label="View"><button data-view="record">Record</button><button data-view="appeal">Appeal</button><button data-view="letter">Correction note</button></div>
+    <section class="sheet record" aria-label="Record">
+      <div class="sheet-top"><h1>Record</h1><p id="reviewed" aria-live="polite"></p>
+        <label class="only"><input type="checkbox" id="only">Errors only</label>
+        <div class="steps-nav"><button id="prev" aria-label="Previous error" title="Previous error (K)">↑</button><button id="next" aria-label="Next error" title="Next error (J)">↓</button></div></div>
+      <div class="scroll" id="scroll" tabindex="0" aria-label="Record text"><div class="cols" aria-hidden="true"><span></span><span>Hindi original</span><span>English translation</span></div><div id="rows"></div></div>
+    </section>
+    <section class="sheet side-sheet" aria-label="Appeal and correction note">
+      <div class="sheet-top"><div class="inner-tabs" role="group" aria-label="Panel"><button data-view="appeal">Appeal</button><button data-view="letter">Correction note</button></div></div>
+      <div class="scroll" id="appeal-pane" tabindex="0" aria-label="Appeal text">
+        <div class="doubt"><p aria-live="polite"><b id="n-doubt"></b> <span id="n-of"></span></p><p id="hint"></p></div>
+        <div id="appeal"></div>
+        <p class="irys">Paragraph status is worked out by the <a href="/blogs/how-we-use-irys">Irys Blackboard</a></p></div>
+      <div class="scroll" id="letter-pane" tabindex="0" aria-label="Correction note" hidden><p id="letter-empty">Accept an error and it is written up here, ready to send to the translator or the other side.</p><pre id="letter" hidden></pre><button id="copy" class="solid" hidden>Copy note</button></div>
+    </section>
+  </div>
+  {% if mode() == "sample" %}<section id="own" class="host" role="tabpanel" aria-labelledby="t-own" hidden>
+    <h1 class="h4">Run Moolpath on your own computer</h1>
+    <p>This site only runs the sample case. To get the most out of Moolpath, get the full app from GitHub and check your own documents with it. You need Python 3.11 or newer and Git.</p>
+    <ol>
+      <li><h2>Get the code</h2><div class="cmd"><code>git clone {{ c.REPO or "REPOSITORY" }} moolpath; cd moolpath</code><button type="button" data-copy>Copy</button></div></li>
+      <li><h2>Install it</h2><small>Windows PowerShell</small><div class="cmd"><code>py -m venv .venv; .venv\Scripts\pip install -r requirements.txt</code><button type="button" data-copy>Copy</button></div>
+        <small>Mac or Linux</small><div class="cmd"><code>python3 -m venv .venv; .venv/bin/pip install -r requirements.txt</code><button type="button" data-copy>Copy</button></div></li>
+      <li><h2>Start it</h2><small>Windows PowerShell</small><div class="cmd"><code>.venv\Scripts\python -X utf8 -m web</code><button type="button" data-copy>Copy</button></div>
+        <small>Mac or Linux</small><div class="cmd"><code>.venv/bin/python -X utf8 -m web</code><button type="button" data-copy>Copy</button></div>
+        <p>Then open <b>localhost:8420/app</b> and choose Your documents.</p></li>
+    </ol>
+    <h2>Basic or full check</h2>
+    <p>With no AI you get the basic check, which finds missing passages, changed numbers, clear lost negatives, and may or shall swaps. The full check adds names and meaning, and links the appeal more thoroughly.</p>
+    <p>The full check works with Claude or any OpenAI-compatible model, such as OpenAI, Gemini or a model running locally in Ollama. For Claude, set <b>ANTHROPIC_API_KEY</b>. For anything else, set <b>AI_BASE_URL</b>, <b>AI_MODEL</b> and, if the service needs one, <b>AI_API_KEY</b>. I have only tested accuracy with Claude, and small models will miss more. Your text is sent to whichever service you choose.</p>
+    {% if c.REPO %}<a class="solid" href="{{ c.REPO }}" rel="noopener" target="_blank">View on GitHub</a>{% endif %}
+  </section>
+  {% else %}<form id="own" role="tabpanel" aria-labelledby="t-own" hidden novalidate data-max="{{ max_chars }}">
+    <div class="own-head"><h1 class="h4">Check your own documents</h1><p>Paste typed text, one paragraph per line. Scans and images will not work.</p></div>
+    <div class="boxes">{% for id, name, hint, lang, need in [("hindi", "Hindi original", "यहाँ हिंदी पाठ चिपकाएँ", "hi", "Required"), ("english", "English translation", "Paste the English translation", "en", "Required"), ("appeal-text", "Draft appeal", "Paste the appeal to see what each error affects", "en", "Optional")] %}
+      <div class="box"><p><label for="{{ id }}">{{ name }}</label><small>{{ need }}</small></p><textarea id="{{ id }}" lang="{{ lang }}" placeholder="{{ hint }}" spellcheck="false"></textarea>
+        <p><label class="file">Upload .txt<input type="file" accept=".txt,text/plain" data-for="{{ id }}"></label><span data-count="{{ id }}">0 / {{ "{:,}".format(max_chars) }}</span></p></div>{% endfor %}</div>
+    <div class="send">{% if needs_code %}<label class="code">Access code<input id="code" autocomplete="off"></label>{% endif %}
+      <button class="solid">Run check</button></div>
+    <p class="status" role="status" aria-live="polite"></p>
+  </form>{% endif %}
+  <noscript><p class="alert">The app needs JavaScript.</p></noscript>
+</main>
+{% endblock %}

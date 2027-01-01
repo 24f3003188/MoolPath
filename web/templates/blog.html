@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }} | Moolpath{% endblock %}
+{% block description %}{{ item.short }}{% endblock %}
+{% block main %}
+<section class="inner post-head dark"><div class="wrap"><div>{{ p.label("Blog details", "light") }}<h1 class="h2">{{ item.title }}</h1><p>{{ item.short }}</p>
+  <div class="byline"><img src="/static/photos/gavel.jpg" alt=""><p>Written by<b class="h6">Moolpath</b></p><p>Published<b class="h6">{{ c.DATE }}</b></p></div></div><img class="cover" src="/static/photos/{{ item.photo }}.jpg" alt=""></div></section>
+<section class="article light frame"><div class="wrap"><div class="prose">
+  {% for t, d in item.sections %}{% if loop.first %}<h2 class="h3">{{ t }}</h2>{% else %}<h3 class="h5">{{ t }}</h3>{% endif %}<p>{{ d }}</p>{% if loop.index == 2 and item.quote %}<blockquote><p class="h6">“{{ item.quote[0] }}”</p><cite>{{ item.quote[1] }}</cite></blockquote>{% endif %}{% endfor %}
+  {% if item.source %}<p class="source">Source: {{ item.source|safe }}</p>{% endif %}{{ p.btn("Go back", "/blogs") }}</div></div></section>
+<section class="related light frame"><div class="wrap"><div class="head"><h2>Related posts</h2>{{ p.btn("View more", "/blogs") }}</div><div class="posts">{% for x in others %}{{ p.post_card(x) }}{% endfor %}</div></div></section>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Sample translation errors | Moolpath{% endblock %}
+{% block main %}
+<section class="inner split-head dark low"><div class="wrap"><div>{{ p.label("Sample errors", "light") }}<h1>Five errors in one <em>record</em></h1></div><div class="right big"><b>{{ c.IN_DOUBT }}/{{ c.PARAGRAPHS }}</b><p>Appeal paragraphs in doubt</p></div></div></section>
+<section class="cases light frame list"><div class="wrap">{% for x in c.CASES %}{{ p.case_row(x, True) }}{% endfor %}<p class="fine">{{ c.SAMPLE_NOTE }}</p><p class="mid">{{ p.btn("Open in app", "/app") }}</p></div></section>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% macro logo() %}<svg viewBox="0 0 27 26" aria-hidden="true"><path d="M0 0h12v12H0zM15 14h12v12H15z"/><path d="M15 0l12 12H15zM0 14l12 12H0z"/></svg><span>Moolpath</span>{% endmacro %}
+{% macro tick() %}<svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M6.8 10.2l2.2 2.2 4.2-4.6"/></svg>{% endmacro %}
+{% macro btn(text, url, kind="red") %}<a class="btn {{ kind }}" href="{{ url }}"><span data-t="{{ text }}">{{ text }}</span></a>{% endmacro %}
+{% macro label(text, tone="dark") %}<p class="label"><img src="/static/img/shield-{{ 'light' if tone == 'light' else 'dark' }}.svg" alt="">{{ text }}</p>{% endmacro %}
+{% macro corner(tone) %}<i class="corner {{ tone }}"></i>{% endmacro %}
+{% macro more() %}<span class="more">View details <img src="/static/img/arrow.svg" alt=""></span>{% endmacro %}
+{% macro check_card(s, full=False) %}
+<a class="check-card{{ ' full' if full }}" href="/services/{{ s.slug }}">{{ corner("page" if full else "dark") }}
+  <img class="ico" src="/static/img/{{ s.icon }}" alt=""><p class="tag">{{ s.tag }}</p>
+  <h3 class="h4">{{ s.title }}</h3>{% if full %}<p>{{ s.short }}</p><hr><ul class="ticks">{% for x in s.points %}<li>{{ tick() }}{{ x }}</li>{% endfor %}</ul>
+  {% else %}<hr><p>{{ s.short }}</p>{% endif %}</a>
+{% endmacro %}
+{% macro case_row(x, tags=False) %}
+<a class="case-row" href="/case-studies/{{ x.slug }}"><div>
+  <h3 class="h3">{{ x.title }}</h3><p>{{ x.summary }}</p>
+  {% if tags %}<p class="pills">{% for t in x.tags %}<span>{{ t }}</span>{% endfor %}</p>{% else %}{{ more() }}{% endif %}
+  <dl>{% for n, t in x.stats %}<div><dd>{{ n }}</dd><dt>{{ t }}</dt></div>{% endfor %}</dl></div>
+  <figure><img src="/static/photos/{{ x.photo }}.jpg" alt="" loading="lazy">{{ corner("page") }}</figure></a>
+{% endmacro %}
+{% macro post_card(x) %}
+<a class="post-card" href="/blogs/{{ x.slug }}"><img src="/static/photos/{{ x.photo }}.jpg" alt="" loading="lazy">
+  <div><p class="meta"><span>Moolpath</span><i></i><span>{{ c.DATE }}</span></p><h3 class="h5">{{ x.title }}</h3><p>{{ x.short }}</p>{{ more() }}</div></a>
+{% endmacro %}
+{% macro banner(photo="banner", tone="light") %}<section class="banner {{ tone }}" data-pixels><img src="/static/photos/{{ photo }}.jpg" alt=""></section>{% endmacro %}
+{% macro process() %}
+<section class="process dark frame"><div class="wrap">{{ label("How it works", "light") }}<h2>How a check <em>runs</em></h2>
+  <div class="three">{% for t, d in c.PROCESS %}<article><div>{{ corner("dark") }}<img src="/static/img/process{{ loop.index }}.png" alt=""></div><h3 class="h6">{{ t }}</h3><p>{{ d }}</p></article>{% endfor %}</div>
+  <img class="lines bottom" src="/static/img/lines-bottom.svg" alt=""></div></section>
+{% endmacro %}
+{% macro faq() %}
+<section class="faq light frame"><div class="wrap"><div class="faq-side">{{ label("FAQ") }}<h2>Common questions</h2>
+  <div class="note"><img src="/static/img/shield-light.svg" alt=""><b>Not legal advice</b><p>Confirm every finding with someone who reads both languages</p></div></div>
+  <div class="faq-list">{% for q, a in c.FAQ %}<details name="faq"{{ ' open' if loop.first }}><summary class="h6">{{ q }}<i></i></summary><p>{{ a if a is string else a[mode()] }}</p></details>{% endfor %}</div></div></section>
+{% endmacro %}

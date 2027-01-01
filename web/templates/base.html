@@ -1,0 +1,49 @@
+{% import "parts.html" as p with context %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Moolpath{% endblock %}</title>
+<meta name="description" content="{% block description %}Moolpath checks Hindi court records against their English translation and shows which appeal paragraphs each error puts in doubt.{% endblock %}">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/static/fonts/tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/styles.css?v={{ asset_version }}">
+{% block head %}<script src="/static/motion-flag.js?v={{ asset_version }}"></script>
+<script src="/static/site.js?v={{ asset_version }}" defer></script>{% endblock %}
+</head>
+<body class="{% block body %}{% endblock %}">
+<a class="skip" href="#main">Skip to content</a>
+{% block page %}
+<header class="top">
+  <div class="bar">
+    <a class="logo" href="/" aria-label="Moolpath home">{{ p.logo() }}</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+    <nav id="nav">{% for url, name in c.NAV %}<a href="{{ url }}"{{ ' aria-current="page"'|safe if request.url.path == url }}>{{ name }}</a>{% endfor %}</nav>
+    {{ p.btn("Open app", "/app", "flip") }}
+  </div>
+</header>
+<main id="main">{% block main %}{% endblock %}</main>
+{% block cta %}
+<section class="cta light frame"><div class="wrap"><div class="cta-card">
+  <h2>Check the record before you appeal</h2>
+  <div class="row">{{ p.btn("Try sample", "/app", "white") }}{{ p.btn("Run it yourself" if mode() == "sample" else "Check your own", "/app?own=1", "black") }}</div>
+</div></div></section>
+{% endblock %}
+<footer class="foot dark frame">
+  <div class="wrap">
+    <img class="lines" src="/static/img/lines-red.svg" alt="">
+    <div class="foot-main">
+      <div class="foot-brand"><a class="logo big" href="/" aria-label="Moolpath home">{{ p.logo() }}</a>
+        <p class="h6">Checks Hindi court records against their English translation</p></div>
+      <div class="foot-links">{% for col in c.FOOTER %}<div>{% for url, name in col %}<a href="{{ url }}">{{ name }}</a>{% endfor %}</div>{% endfor %}</div>
+    </div>
+    <div class="foot-end">
+      <p>Not legal advice. Confirm every finding with someone who reads both languages.</p>
+    </div>
+    <div class="giant" aria-hidden="true">Moolpath</div>
+  </div>
+</footer>
+{% endblock %}
+</body>
+</html>
